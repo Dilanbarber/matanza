@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DILAN DESTEFANI | Corte a Domicilio Todo Matanza</title>
+  <title>DILAN BARBER | Corte a Domicilio Todo Matanza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Fuentes actualizadas: Permanent Marker para títulos y logo, Montserrat para textos -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <!-- Fuentes: Permanent Marker (callejera), Pacifico (firma personal) y Montserrat (textos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Pacifico&family=Permanent+Marker&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg-dark: #0a0c10;
-      --bg-card: rgba(18, 23, 32, 0.85); /* Ligeramente transparente para el fondo */
-      --bg-alt: rgba(14, 18, 24, 0.95);
+      --bg-card: rgba(18, 23, 32, 0.88);
+      --bg-alt: rgba(14, 18, 24, 0.94);
       --celeste: #38bdf8;
       --blanco: #f8fafc;
       --gris-texto: #cbd5e1;
@@ -38,15 +38,13 @@
       color: var(--blanco);
       line-height: 1.6;
       overflow-x: hidden;
-      /* NUEVO: Imagen de fondo aleatoria/representativa de barbería urbana */
-      background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e988b00?q=80&w=1920&auto=format&fit=crop');
+      background-image: url('./fondo-barber.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
 
-    /* Capa oscura sobre el fondo para asegurar legibilidad del texto */
     body::before {
       content: "";
       position: fixed;
@@ -54,7 +52,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(10, 12, 16, 0.87); /* Oscurece la imagen de fondo */
+      background-color: rgba(10, 12, 16, 0.87);
       z-index: -1;
     }
 
@@ -104,7 +102,6 @@
       margin-bottom: 2px;
     }
 
-    /* APLICANDO ESTILO CALLEJERO AL LOGO */
     .logo-main {
       font-family: 'Permanent Marker', cursive;
       font-size: 1.8rem;
@@ -134,7 +131,6 @@
       font-weight: 600;
       font-size: 0.92rem;
       transition: color 0.2s;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .nav-links a:hover { color: var(--celeste); }
@@ -149,16 +145,14 @@
       border-radius: 7px;
       text-transform: uppercase;
       transition: transform 0.2s, background 0.2s;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .btn-nav-wsp:hover { background: var(--blanco); transform: translateY(-2px); }
 
     /* Portada / Hero */
     .hero {
-      padding: 6rem 0;
+      padding: 5.5rem 0 5rem;
       text-align: center;
-      background: transparent; /* Fondo transparente para ver la imagen del body */
     }
 
     .badge-barrio {
@@ -170,17 +164,15 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.5rem;
-      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 1.4rem;
     }
 
-    /* APLICANDO ESTILO CALLEJERO AL TITULO PRINCIPAL */
     .hero h1 {
       font-family: 'Permanent Marker', cursive;
       font-size: clamp(2.7rem, 7vw, 4.5rem);
       letter-spacing: 1px;
       line-height: 1.1;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       font-weight: 400;
     }
 
@@ -189,22 +181,23 @@
       display: block;
     }
 
-    /* SUBTITULO MODIFICADO: Se quita "Barbero", se aplica Permanent Marker */
-    .subtitulo-barbero {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 1.8rem;
+    /* Firma personal Dilan Destefani */
+    .firma-personal {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
       font-weight: 400;
       color: var(--dorado);
-      margin-bottom: 1.5rem;
-      font-style: normal; /* Ya no es itálica, es estilo marcador */
+      margin-bottom: 1.3rem;
+      display: inline-block;
+      transform: rotate(-2deg);
+      text-shadow: 0 4px 16px rgba(250, 204, 21, 0.25);
     }
 
     .hero-desc {
       max-width: 650px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2.3rem;
       color: var(--gris-texto);
-      font-size: 1.1rem;
-      font-family: 'Montserrat', sans-serif;
+      font-size: 1.08rem;
     }
 
     .hero-actions {
@@ -227,7 +220,6 @@
       border-radius: 8px;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
       transition: transform 0.2s, filter 0.2s;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .btn-wsp-principal:hover { transform: translateY(-2px); filter: brightness(1.08); }
@@ -243,18 +235,21 @@
       padding: 1rem 1.8rem;
       border-radius: 8px;
       transition: background 0.2s, color 0.2s;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .btn-secundario:hover { background: var(--dorado); color: #0a0c10; }
 
     /* Secciones */
-    .section { padding: 5rem 0; }
-    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .section { padding: 4.5rem 0; }
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
     .section-header {
       text-align: center;
-      margin-bottom: 4rem;
+      margin-bottom: 3.2rem;
     }
 
     .tag-dorado {
@@ -263,15 +258,13 @@
       font-weight: 800;
       font-size: 0.85rem;
       letter-spacing: 2.5px;
-      margin-bottom: 0.5rem;
-      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 0.45rem;
     }
 
-    /* Estilo callejero para subtítulos de sección */
     .section-header h2,
     .info-box h2 {
       font-family: 'Permanent Marker', cursive;
-      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      font-size: clamp(2.2rem, 4.8vw, 3.1rem);
       letter-spacing: 1px;
       margin-bottom: 0.6rem;
       font-weight: 400;
@@ -279,7 +272,6 @@
 
     .section-header p {
       color: var(--gris-texto);
-      font-family: 'Montserrat', sans-serif;
     }
 
     /* Precios */
@@ -295,16 +287,16 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 2.5rem 2rem 2rem;
+      padding: 2.4rem 1.8rem 1.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(6px);
     }
 
     .price-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
       border-color: var(--celeste);
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
@@ -326,8 +318,6 @@
       padding: 0.3rem 1rem;
       border-radius: 999px;
       white-space: nowrap;
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: 0.5px;
     }
 
     .card-badge {
@@ -336,44 +326,42 @@
       font-weight: 700;
       color: var(--celeste);
       letter-spacing: 1.5px;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .price-card h3 {
       font-family: 'Permanent Marker', cursive;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       letter-spacing: 1px;
-      margin: 0.5rem 0;
+      margin: 0.45rem 0;
       font-weight: 400;
     }
 
     .price {
       font-family: 'Permanent Marker', cursive;
-      font-size: 3rem;
+      font-size: 2.9rem;
       font-weight: 400;
       color: var(--blanco);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
 
     .price-card.featured .price { color: var(--dorado); }
 
     .card-desc {
       color: var(--gris-texto);
-      font-size: 1rem;
-      margin-bottom: 2rem;
-      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      margin-bottom: 1.8rem;
     }
 
     .btn-reservar-card {
       width: 100%;
-      padding: 1rem;
+      padding: 0.95rem;
       border: none;
       border-radius: 8px;
       background: var(--celeste);
       color: #07111a;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
     }
@@ -382,26 +370,26 @@
     .btn-reservar-card.btn-gold { background: var(--dorado); color: #0a0c10; }
     .btn-reservar-card.btn-gold:hover { background: var(--blanco); }
 
-    /* Horarios y Zona */
+    /* Horarios y Zona / Barrios */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2.5rem;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2rem;
+      align-items: start;
     }
 
     .info-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 2.5rem;
-      backdrop-filter: blur(5px);
+      padding: 2.2rem;
+      backdrop-filter: blur(6px);
     }
 
     .info-sub {
       color: var(--gris-texto);
-      margin-bottom: 2rem;
-      font-size: 1rem;
-      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 1.6rem;
+      font-size: 0.96rem;
     }
 
     .schedule-list { list-style: none; }
@@ -410,25 +398,63 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
-      padding: 1.1rem 0;
+      gap: 1rem;
+      padding: 1rem 0;
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 1rem;
-      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
     }
 
     .schedule-list li:last-child { border-bottom: none; }
     .closed-day span { color: #94a3b8; }
+
+    /* Listado numerado de barrios */
+    .barrios-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .barrios-list li button {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .barrios-list li button:hover {
+      border-color: var(--dorado);
+      background: rgba(250, 204, 21, 0.1);
+      transform: translateX(3px);
+    }
+
+    .barrio-num {
+      color: var(--celeste);
+      font-weight: 800;
+      min-width: 1.65rem;
+    }
 
     .wsp-direct-box {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.2rem;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 1.5rem;
+      padding: 1.25rem 1.4rem;
       border-radius: 12px;
     }
 
@@ -436,16 +462,15 @@
       color: var(--celeste);
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 1px;
-      font-family: 'Montserrat', sans-serif;
     }
 
     .phone-number {
       font-family: 'Permanent Marker', cursive;
-      font-size: 2rem;
+      font-size: 1.85rem;
       letter-spacing: 1px;
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
       font-weight: 400;
     }
 
@@ -454,17 +479,16 @@
       color: #06150c;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.4rem;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.3rem;
       border-radius: 8px;
-      font-family: 'Montserrat', sans-serif;
     }
 
     /* Footer */
     .footer {
-      padding: 3rem 0;
+      padding: 2.8rem 0;
       text-align: center;
-      background: rgba(10, 12, 16, 0.95);
+      background: rgba(10, 12, 16, 0.96);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -472,58 +496,64 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.45rem;
     }
 
     .footer-brand strong {
       font-family: 'Permanent Marker', cursive;
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       letter-spacing: 1px;
       font-weight: 400;
     }
 
-    .footer-brand p {
-      color: var(--gris-texto);
-      font-size: 0.95rem;
-      font-family: 'Montserrat', sans-serif;
+    .firma-footer {
+      font-family: 'Pacifico', cursive;
+      color: var(--dorado);
+      font-size: 1.3rem;
     }
 
     .footer-copy {
       color: #64748b;
-      font-size: 0.85rem;
-      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      margin-top: 0.4rem;
     }
 
     /* Botón flotante WhatsApp */
     .whatsapp-float {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
+      bottom: 22px;
+      right: 22px;
       z-index: 999;
       display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.7rem;
       background: var(--wsp-green);
       color: #06150c;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1rem;
-      padding: 1rem 1.5rem;
+      font-size: 0.98rem;
+      padding: 0.92rem 1.4rem;
       border-radius: 999px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      transition: transform 0.3s, box-shadow 0.3s;
-      font-family: 'Montserrat', sans-serif;
+      transition: transform 0.25s;
     }
 
-    .whatsapp-float:hover {
-      transform: scale(1.05);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    .whatsapp-float:hover { transform: scale(1.05); }
+
+    @media (max-width: 840px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Responsivo */
     @media (max-width: 768px) {
       .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .barrios-list {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -531,7 +561,7 @@
 
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#inicio" class="logo" aria-label="Dilan Destefani Inicio">
+      <a href="#inicio" class="logo" aria-label="Dilan Barber Inicio">
         <div class="logo-emblem">
           <span class="stars">★★★</span>
           <span class="logo-main">DILAN <span class="celeste">BARBER</span></span>
@@ -546,7 +576,7 @@
       <nav class="nav-links">
         <a href="#precios">Precios</a>
         <a href="#horarios">Horarios</a>
-        <a href="#zona">Zona</a>
+        <a href="#barrios">Barrios</a>
       </nav>
 
       <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Quiero%20pedir%20turno%20a%20domicilio." target="_blank" rel="noopener" class="btn-nav-wsp">
@@ -559,7 +589,7 @@
     <div class="container">
       <span class="badge-barrio">🇦🇷 Cultura de barrio • De la esquina a tu casa</span>
       <h1>CORTE A DOMICILIO <span class="highlight-celeste">TODO MATANZA</span></h1>
-      <p class="subtitulo-barbero">Dilan Destefani</p>
+      <p class="firma-personal">Dilan Destefani</p>
       <p class="hero-desc">
         Fades bien pulidos, prolijidad y buena charla sin moverte de tu casa.
         Llevo todas las herramientas para dejarte facha. ¡Vos poné el mate, yo llevo la máquina!
@@ -645,16 +675,34 @@
         </ul>
       </div>
 
-      <div id="zona" class="info-box">
-        <span class="tag-dorado">📍 COBERTURA</span>
-        <h2>TODO LA MATANZA</h2>
-        <p class="info-sub">Voy a domicilio por todo el partido de La Matanza. Pasame tu dirección y coordinamos.</p>
+      <div id="barrios" class="info-box">
+        <span class="tag-dorado">📍 ZONAS A DOMICILIO</span>
+        <h2>BARRIOS DONDE CORTAMOS</h2>
+        <p class="info-sub">Tocá tu barrio para mandar WhatsApp directo y coordinar horario:</p>
+
+        <ol class="barrios-list">
+          <li><button type="button" data-barrio="Santovega"><span class="barrio-num">1)</span> Santovega</button></li>
+          <li><button type="button" data-barrio="Tablada"><span class="barrio-num">2)</span> Tablada</button></li>
+          <li><button type="button" data-barrio="Lomas del Mirador"><span class="barrio-num">3)</span> Lomas del Mirador</button></li>
+          <li><button type="button" data-barrio="San Justo"><span class="barrio-num">4)</span> San Justo</button></li>
+          <li><button type="button" data-barrio="Ciudadela"><span class="barrio-num">5)</span> Ciudadela</button></li>
+          <li><button type="button" data-barrio="Villa Madero"><span class="barrio-num">6)</span> Villa Madero</button></li>
+          <li><button type="button" data-barrio="La Palito"><span class="barrio-num">7)</span> La Palito</button></li>
+          <li><button type="button" data-barrio="La Doce"><span class="barrio-num">8)</span> La Doce</button></li>
+          <li><button type="button" data-barrio="Insuperable"><span class="barrio-num">9)</span> Insuperable</button></li>
+          <li><button type="button" data-barrio="Luzuriaga"><span class="barrio-num">10)</span> Luzuriaga</button></li>
+          <li><button type="button" data-barrio="Casanova"><span class="barrio-num">11)</span> Casanova</button></li>
+          <li><button type="button" data-barrio="Virrey"><span class="barrio-num">12)</span> Virrey</button></li>
+          <li><button type="button" data-barrio="Catan"><span class="barrio-num">13)</span> Catan</button></li>
+          <li><button type="button" data-barrio="Celina"><span class="barrio-num">14)</span> Celina</button></li>
+        </ol>
+
         <div class="wsp-direct-box">
           <div>
             <small>WhatsApp directo</small>
             <p class="phone-number">11 4749-0856</p>
           </div>
-          <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Soy%20de%20La%20Matanza%20y%20quiero%20consultar%20disponibilidad." target="_blank" rel="noopener" class="btn-wsp-small">
+          <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Quiero%20consultar%20disponibilidad%20para%20un%20corte%20a%20domicilio." target="_blank" rel="noopener" class="btn-wsp-small">
             Mandar mensaje
           </a>
         </div>
@@ -666,8 +714,8 @@
     <div class="container footer-brand">
       <span class="stars">★★★</span>
       <strong>DILAN <span class="celeste">BARBER</span></strong>
-      <p><em>Dilan Destefani</em> — Corte a domicilio en todo La Matanza</p>
-      <p class="footer-copy">© <span id="year"></span> DILAN BARBER • Cultura de barrio 🇦🇷</p>
+      <p class="firma-footer">Dilan Destefani</p>
+      <p class="footer-copy">© <span id="year"></span> DILAN BARBER • Corte a domicilio Todo Matanza 🇦🇷</p>
     </div>
   </footer>
 
@@ -680,18 +728,27 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Año automático en el footer
       const yearSpan = document.getElementById("year");
       if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
       }
 
-      // Funcionalidad de botones de reserva
       const telefonoDilan = "5491147490856";
+
+      // Reserva por tipo de corte
       document.querySelectorAll(".btn-reservar-card").forEach((boton) => {
         boton.addEventListener("click", () => {
           const servicio = boton.getAttribute("data-servicio");
           const texto = `Hola Dilan! Cómo va? Quiero pedir turno a domicilio en La Matanza para: ${servicio}.`;
+          window.open(`https://wa.me/${telefonoDilan}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+        });
+      });
+
+      // Reserva tocando cualquiera de los 14 barrios
+      document.querySelectorAll(".barrios-list button").forEach((btnBarrio) => {
+        btnBarrio.addEventListener("click", () => {
+          const barrio = btnBarrio.getAttribute("data-barrio");
+          const texto = `Hola Dilan! Cómo va? Soy de ${barrio} y quiero pedir un turno para corte a domicilio.`;
           window.open(`https://wa.me/${telefonoDilan}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
         });
       });
