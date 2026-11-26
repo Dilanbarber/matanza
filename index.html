@@ -6,20 +6,19 @@
   <title>DILAN BARBER | Corte a Domicilio Todo Matanza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Fuentes: Permanent Marker (callejera), Pacifico (firma personal) y Montserrat (textos) -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Pacifico&family=Permanent+Marker&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg-dark: #0a0c10;
       --bg-card: rgba(18, 23, 32, 0.88);
-      --bg-alt: rgba(14, 18, 24, 0.94);
+      --bg-alt: rgba(14, 18, 24, 0.92);
       --celeste: #38bdf8;
       --blanco: #f8fafc;
       --gris-texto: #cbd5e1;
       --dorado: #facc15;
       --wsp-green: #25d366;
-      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -38,7 +37,7 @@
       color: var(--blanco);
       line-height: 1.6;
       overflow-x: hidden;
-      background-image: url('./fondo-barber.jpg');
+      background-image: url('./1.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -48,11 +47,8 @@
     body::before {
       content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(10, 12, 16, 0.87);
+      inset: 0;
+      background-color: rgba(10, 12, 16, 0.82);
       z-index: -1;
     }
 
@@ -157,8 +153,8 @@
 
     .badge-barrio {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.65);
       color: var(--celeste);
       padding: 0.4rem 1.1rem;
       border-radius: 999px;
@@ -174,6 +170,7 @@
       line-height: 1.1;
       margin-bottom: 0.6rem;
       font-weight: 400;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
     }
 
     .highlight-celeste {
@@ -181,7 +178,7 @@
       display: block;
     }
 
-    /* Firma personal Dilan Destefani */
+    /* Firma personal */
     .firma-personal {
       font-family: 'Pacifico', cursive;
       font-size: clamp(1.9rem, 4vw, 2.5rem);
@@ -190,7 +187,7 @@
       margin-bottom: 1.3rem;
       display: inline-block;
       transform: rotate(-2deg);
-      text-shadow: 0 4px 16px rgba(250, 204, 21, 0.25);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
     }
 
     .hero-desc {
@@ -198,6 +195,7 @@
       margin: 0 auto 2.3rem;
       color: var(--gris-texto);
       font-size: 1.08rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
     .hero-actions {
@@ -229,6 +227,7 @@
       align-items: center;
       justify-content: center;
       border: 1.5px solid var(--dorado);
+      background: rgba(10, 12, 16, 0.65);
       color: var(--dorado);
       text-decoration: none;
       font-weight: 700;
@@ -298,12 +297,12 @@
     .price-card:hover {
       transform: translateY(-6px);
       border-color: var(--celeste);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     }
 
     .price-card.featured {
       border: 2px solid var(--dorado);
-      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.15);
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.16);
     }
 
     .ribbon-campeon {
@@ -420,7 +419,7 @@
       width: 100%;
       text-align: left;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.24);
       color: var(--blanco);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.92rem;
@@ -436,7 +435,7 @@
 
     .barrios-list li button:hover {
       border-color: var(--dorado);
-      background: rgba(250, 204, 21, 0.1);
+      background: rgba(250, 204, 21, 0.12);
       transform: translateX(3px);
     }
 
@@ -735,16 +734,14 @@
 
       const telefonoDilan = "5491147490856";
 
-      // Reserva por tipo de corte
       document.querySelectorAll(".btn-reservar-card").forEach((boton) => {
         boton.addEventListener("click", () => {
           const servicio = boton.getAttribute("data-servicio");
-          const texto = `Hola Dilan! Cómo va? Quiero pedir turno a domicilio en La Matanza para: ${servicio}.`;
+          const texto = `Hola Dilan! Cómo va? Quiero pedir turno a domicilio en Todo Matanza para: ${servicio}.`;
           window.open(`https://wa.me/${telefonoDilan}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
         });
       });
 
-      // Reserva tocando cualquiera de los 14 barrios
       document.querySelectorAll(".barrios-list button").forEach((btnBarrio) => {
         btnBarrio.addEventListener("click", () => {
           const barrio = btnBarrio.getAttribute("data-barrio");
