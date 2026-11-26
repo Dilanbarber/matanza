@@ -61,6 +61,35 @@
     .celeste { color: var(--celeste); }
     .dorado { color: var(--dorado); }
 
+    /* Logos pequeños de barbería */
+    .barber-mini-logo {
+      display: block;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      background-color: #0a0c10;
+    }
+
+    .barber-mini-logo--nav {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .barber-mini-logo--hero {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 0.9rem;
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+
+    .barber-mini-logo--footer {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 0.25rem;
+    }
+
     /* Encabezado */
     .navbar {
       position: sticky;
@@ -76,6 +105,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
     }
 
     .logo {
@@ -560,17 +595,25 @@
 
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#inicio" class="logo" aria-label="Dilan Barber Inicio">
-        <div class="logo-emblem">
-          <span class="stars">★★★</span>
-          <span class="logo-main">DILAN <span class="celeste">BARBER</span></span>
-          <div class="flag-bar">
-            <span class="bar-celeste"></span>
-            <span class="bar-blanca"></span>
-            <span class="bar-celeste"></span>
+      <div class="brand-group">
+        <!-- Logo 1: Clásico (navaja, tijera y barber pole) -->
+        <img
+          src="./logo-1.jpg"
+          alt="Logo clásico Dilan Barber"
+          class="barber-mini-logo barber-mini-logo--nav"
+        />
+        <a href="#inicio" class="logo" aria-label="Dilan Barber Inicio">
+          <div class="logo-emblem">
+            <span class="stars">★★★</span>
+            <span class="logo-main">DILAN <span class="celeste">BARBER</span></span>
+            <div class="flag-bar">
+              <span class="bar-celeste"></span>
+              <span class="bar-blanca"></span>
+              <span class="bar-celeste"></span>
+            </div>
           </div>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <nav class="nav-links">
         <a href="#precios">Precios</a>
@@ -586,6 +629,12 @@
 
   <section id="inicio" class="hero">
     <div class="container">
+      <!-- Logo 2: Urbano (máquina cortapelo) -->
+      <img
+        src="./logo-2.jpg"
+        alt="Logo urbano máquina cortapelo Dilan Barber"
+        class="barber-mini-logo barber-mini-logo--hero"
+      />
       <span class="badge-barrio">🇦🇷 Cultura de barrio • De la esquina a tu casa</span>
       <h1>CORTE A DOMICILIO <span class="highlight-celeste">TODO MATANZA</span></h1>
       <p class="firma-personal">Dilan Destefani</p>
@@ -711,6 +760,12 @@
 
   <footer class="footer">
     <div class="container footer-brand">
+      <!-- Logo 3: Emblema (barber pole y peine) -->
+      <img
+        src="./logo-3.jpg"
+        alt="Emblema barber pole y peine Dilan Barber"
+        class="barber-mini-logo barber-mini-logo--footer"
+      />
       <span class="stars">★★★</span>
       <strong>DILAN <span class="celeste">BARBER</span></strong>
       <p class="firma-footer">Dilan Destefani</p>
@@ -753,3 +808,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
