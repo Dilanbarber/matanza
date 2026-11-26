@@ -3,15 +3,530 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DILAN BARBER | Cortes a Domicilio - Todo La Matanza</title>
+  <title>DILAN BARBER | Corte a Domicilio Todo Matanza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: #121720;
+      --bg-alt: #0e1218;
+      --celeste: #38bdf8;
+      --blanco: #f8fafc;
+      --gris-texto: #cbd5e1;
+      --dorado: #facc15;
+      --wsp-green: #25d366;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--blanco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .celeste {
+      color: var(--celeste);
+    }
+
+    .dorado {
+      color: var(--dorado);
+    }
+
+    /* Encabezado y Logo DILAN BARBER */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 0;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--blanco);
+      display: inline-block;
+    }
+
+    .logo-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .stars {
+      color: var(--dorado);
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      margin-bottom: 2px;
+    }
+
+    .logo-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.95rem;
+      letter-spacing: 2px;
+    }
+
+    .flag-bar {
+      display: flex;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .bar-celeste {
+      flex: 1;
+      background: var(--celeste);
+    }
+
+    .bar-blanca {
+      flex: 1;
+      background: var(--blanco);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      color: var(--gris-texto);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--celeste);
+    }
+
+    .btn-nav-wsp {
+      background: var(--celeste);
+      color: #07111a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 7px;
+      text-transform: uppercase;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-nav-wsp:hover {
+      background: var(--blanco);
+      transform: translateY(-2px);
+    }
+
+    /* Portada / Hero */
+    .hero {
+      padding: 5.5rem 0 5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(250, 204, 21, 0.14), transparent 45%),
+        linear-gradient(180deg, #0a0c10 0%, #111722 100%);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge-barrio {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--celeste);
+      padding: 0.38rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.9rem, 7.5vw, 5rem);
+      letter-spacing: 2px;
+      line-height: 1.04;
+      margin-bottom: 0.45rem;
+    }
+
+    .highlight-celeste {
+      color: var(--celeste);
+      display: block;
+    }
+
+    /* Subtítulo en cursiva */
+    .subtitulo-barbero {
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dorado);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      margin: 0 auto 2.2rem;
+      color: var(--gris-texto);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-wsp-principal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--wsp-green);
+      color: #06150c;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.95rem 1.7rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn-wsp-principal:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--dorado);
+      color: var(--dorado);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.95rem 1.6rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-secundario:hover {
+      background: var(--dorado);
+      color: #0a0c10;
+    }
+
+    /* Secciones */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .tag-dorado {
+      display: inline-block;
+      color: var(--dorado);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header h2,
+    .info-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      letter-spacing: 1.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header p {
+      color: var(--gris-texto);
+    }
+
+    /* Lista de precios */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 2.2rem 1.6rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--celeste);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--dorado);
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.14);
+    }
+
+    .ribbon-campeon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dorado);
+      color: #0a0c10;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--celeste);
+      letter-spacing: 1px;
+    }
+
+    .price-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.05rem;
+      letter-spacing: 1.5px;
+      margin: 0.35rem 0;
+    }
+
+    .price {
+      font-size: 2.55rem;
+      font-weight: 800;
+      color: var(--blanco);
+      margin-bottom: 1rem;
+    }
+
+    .price-card.featured .price {
+      color: var(--dorado);
+    }
+
+    .card-desc {
+      color: var(--gris-texto);
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-reservar-card {
+      width: 100%;
+      padding: 0.88rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--celeste);
+      color: #07111a;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-reservar-card:hover {
+      background: var(--blanco);
+    }
+
+    .btn-reservar-card.btn-gold {
+      background: var(--dorado);
+      color: #0a0c10;
+    }
+
+    .btn-reservar-card.btn-gold:hover {
+      background: var(--blanco);
+    }
+
+    /* Horarios y Zona */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .info-sub {
+      color: var(--gris-texto);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .schedule-list {
+      list-style: none;
+    }
+
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.98rem;
+    }
+
+    .schedule-list li:last-child {
+      border-bottom: none;
+    }
+
+    .closed-day span {
+      color: #94a3b8;
+    }
+
+    .wsp-direct-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1.1rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    .wsp-direct-box small {
+      color: var(--celeste);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
+
+    .phone-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 1.5px;
+    }
+
+    .btn-wsp-small {
+      background: var(--wsp-green);
+      color: #06150c;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 7px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 2.3rem 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: 2px;
+    }
+
+    .footer-brand p {
+      color: var(--gris-texto);
+      font-size: 0.92rem;
+    }
+
+    .footer-copy {
+      color: #64748b;
+      font-size: 0.82rem;
+    }
+
+    /* Botón flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--wsp-green);
+      color: #06150c;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Barra superior -->
   <header class="navbar">
     <div class="container nav-content">
       <a href="#inicio" class="logo" aria-label="Dilan Barber Inicio">
@@ -38,16 +553,14 @@
     </div>
   </header>
 
-  <!-- Portada principal -->
   <section id="inicio" class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <span class="badge-barrio">🇦🇷 Mística de barrio • Directo a tu casa</span>
+    <div class="container">
+      <span class="badge-barrio">🇦🇷 Cultura de barrio • De la esquina a tu casa</span>
       <h1>CORTE A DOMICILIO <span class="highlight-celeste">TODO MATANZA</span></h1>
       <p class="subtitulo-barbero">Barbero: Dilan</p>
       <p class="hero-desc">
-        Fades bien pulidos, prolijidad y buena charla sin moverte de tu casa. 
-        Llevo todas las herramientas listas para dejarte impecable. ¡Vos poné el mate, yo llevo la máquina!
+        Fades bien al ras, prolijidad y buena charla sin moverte de tu casa.
+        Caigo con todo listo para dejarte facha. ¡Vos poné el mate, yo llevo la máquina!
       </p>
 
       <div class="hero-actions">
@@ -55,75 +568,68 @@
           <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
             <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.726a12.74 12.74 0 0 0 6.22 1.606h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.332h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.908 1.024 1.044-3.81-.252-.402a10.606 10.606 0 0 1-1.628-5.632c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.518 3.116a10.566 10.566 0 0 1 3.112 7.52c0 5.864-4.77 10.628-10.63 10.628zm5.832-7.962c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.292-.214-.612-.374z"/>
           </svg>
-          Reservar al 11 4749-0856
+          WhatsApp 11 4749-0856
         </a>
-        <a href="#precios" class="btn-secundario">Ver lista de precios</a>
+        <a href="#precios" class="btn-secundario">Ver precios</a>
       </div>
     </div>
   </section>
 
-  <!-- Sección de Precios -->
   <section id="precios" class="section">
     <div class="container">
       <div class="section-header">
         <span class="tag-dorado">★ LISTA DE PRECIOS ★</span>
-        <h2>VALORES DE BARRIO, <span class="celeste">CALIDAD DE PRIMERA</span></h2>
-        <p>Elegí tu corte y mandame un mensaje al toque para reservar tu horario.</p>
+        <h2>VALORES CLAROS, <span class="celeste">CALIDAD DE PRIMERA</span></h2>
+        <p>Elegí tu corte y mandame un mensaje al toque para coordinar.</p>
       </div>
 
       <div class="pricing-grid">
-        <!-- Tarjeta Jubilados -->
         <article class="price-card">
-          <div class="card-top">
-            <span class="card-badge">Clásico y Prolijo</span>
+          <div>
+            <span class="card-badge">Clásico y Cuidado</span>
             <h3>JUBILADOS</h3>
             <div class="price">$6.000</div>
+            <p class="card-desc">Corte tradicional prolijo y sin apuros, con toda la buena onda directamente en tu casa.</p>
           </div>
-          <p class="card-desc">Corte tradicional a tijera o máquina, terminaciones cuidadas y toda la paciencia en la comodidad de tu hogar.</p>
-          <button class="btn-reservar-card" data-servicio="Corte Jubilados ($6.000)">
-            Pedir este corte por WhatsApp
+          <button class="btn-reservar-card" data-servicio="Jubilados ($6.000)">
+            Pedir turno por WhatsApp
           </button>
         </article>
 
-        <!-- Tarjeta Adultos (Destacada) -->
         <article class="price-card featured">
           <div class="ribbon-campeon">★ EL MÁS PEDIDO ★</div>
-          <div class="card-top">
-            <span class="card-badge dorado">Degradé / Clásico</span>
+          <div>
+            <span class="card-badge dorado">Fade / Clásico</span>
             <h3>ADULTOS</h3>
             <div class="price">$9.000</div>
+            <p class="card-desc">Degradé, corte clásico o urbano bien marcado para salir impecable a la calle.</p>
           </div>
-          <p class="card-desc">Fade, degradé, corte clásico o moderno con navaja y terminaciones bien marcadas para salir impecable a la calle.</p>
-          <button class="btn-reservar-card btn-gold" data-servicio="Corte Adultos ($9.000)">
-            Pedir este corte por WhatsApp
+          <button class="btn-reservar-card btn-gold" data-servicio="Adultos ($9.000)">
+            Pedir turno por WhatsApp
           </button>
         </article>
 
-        <!-- Tarjeta Niños -->
         <article class="price-card">
-          <div class="card-top">
+          <div>
             <span class="card-badge">Para los pibes</span>
             <h3>NIÑOS</h3>
             <div class="price">$6.000</div>
+            <p class="card-desc">Cortes cancheros y prolijos para los más chicos, cómodo y sin filas en el local.</p>
           </div>
-          <p class="card-desc">Cortes cancheros y prolijos para los más chicos, sin esperas en el local y en un ambiente tranquilo en casa.</p>
-          <button class="btn-reservar-card" data-servicio="Corte Niños ($6.000)">
-            Pedir este corte por WhatsApp
+          <button class="btn-reservar-card" data-servicio="Niños ($6.000)">
+            Pedir turno por WhatsApp
           </button>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Sección Horarios y Zona -->
   <section id="horarios" class="section section-alt">
     <div class="container info-grid">
-      <!-- Horarios -->
       <div class="info-box">
-        <span class="tag-dorado">⏰ AGENDA ABIERTA</span>
-        <h2>HORARIOS DE ATENCIÓN</h2>
-        <p class="info-sub">Le metemos de corrido para que siempre encuentres un hueco antes del finde o entre semana.</p>
-        
+        <span class="tag-dorado">⏰ DÍAS Y HORARIOS</span>
+        <h2>CUÁNDO CORTAMOS</h2>
+        <p class="info-sub">Amplia franja horaria para acomodarnos a tu día.</p>
         <ul class="schedule-list">
           <li>
             <span>Martes a Domingo</span>
@@ -131,51 +637,55 @@
           </li>
           <li class="closed-day">
             <span>Lunes</span>
-            <span>Cerrado (Descanso)</span>
+            <span>Descanso</span>
           </li>
         </ul>
       </div>
 
-      <!-- Zona de cobertura -->
-      <div id="zona" class="info-box zona-box">
-        <span class="tag-dorado">📍 COBERTURA</span>
-        <h2>TODO LA MATANZA</h2>
-        <p class="info-sub">
-          Voy a domicilio por todo el partido de La Matanza. Pasame tu barrio o dirección por WhatsApp y coordinamos el horario al toque.
-        </p>
+      <div id="zona" class="info-box">
+        <span class="tag-dorado">📍 DOMICILIO</span>
+        <h2>TODO MATANZA</h2>
+        <p class="info-sub">Recorro todo el partido de La Matanza. Escribime con tu barrio y coordinamos.</p>
         <div class="wsp-direct-box">
           <div>
             <small>WhatsApp directo</small>
             <p class="phone-number">11 4749-0856</p>
           </div>
-          <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Soy%20de%20La%20Matanza%20y%20quiero%20consultar%20disponibilidad%20para%20un%20corte." target="_blank" rel="noopener" class="btn-wsp-small">
-            Mandar mensaje
+          <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Soy%20de%20La%20Matanza%20y%20quiero%20pedir%20turno." target="_blank" rel="noopener" class="btn-wsp-small">
+            Escribir ahora
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <span class="stars">★★★</span>
-        <strong>DILAN <span class="celeste">BARBER</span></strong>
-        <p><em>Barbero: Dilan</em> — Corte a domicilio en todo La Matanza</p>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> DILAN BARBER • Cultura de barrio 🇦🇷</p>
+    <div class="container footer-brand">
+      <span class="stars">★★★</span>
+      <strong>DILAN <span class="celeste">BARBER</span></strong>
+      <p><em>Barbero: Dilan</em> — Corte a domicilio Todo Matanza</p>
+      <p class="footer-copy">© <span id="year"></span> DILAN BARBER • Identidad argentina 🇦🇷</p>
     </div>
   </footer>
 
-  <!-- Botón flotante de WhatsApp -->
-  <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Quiero%20sacar%20un%20turno%20para%20cortarme." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp al 1147490856">
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+  <a href="https://wa.me/5491147490856?text=Hola%20Dilan!%20Quiero%20pedir%20turno%20para%20corte%20a%20domicilio." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp 1147490856">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor">
       <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.726a12.74 12.74 0 0 0 6.22 1.606h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.332h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.908 1.024 1.044-3.81-.252-.402a10.606 10.606 0 0 1-1.628-5.632c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.518 3.116a10.566 10.566 0 0 1 3.112 7.52c0 5.864-4.77 10.628-10.63 10.628zm5.832-7.962c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.292-.214-.612-.374z"/>
     </svg>
     <span>WhatsApp</span>
   </a>
 
-  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const telefonoDilan = "5491147490856";
+    document.querySelectorAll(".btn-reservar-card").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const servicio = boton.getAttribute("data-servicio");
+        const texto = `Hola Dilan! Cómo va? Quiero pedir turno a domicilio en Todo Matanza para: ${servicio}.`;
+        window.open(`https://wa.me/${telefonoDilan}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+      });
+    });
+  </script>
 </body>
 </html>
